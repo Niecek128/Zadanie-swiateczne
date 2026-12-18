@@ -13,19 +13,51 @@ while (true)
         Console.Write("Podaj liczbę od 3 do 15: ");
     }
 }
-for (int i = 1; i <= pietra; i++)
+Console.WriteLine(new string(' ', pietra) + " *");
+for (int a = 1; a <= pietra * 2;)
 {
-    for (int j = 1; j <= i; j++)
+    for (int b = 0; b < 2; b++)
     {
-        Console.Write(bombki[j % bombki.Length]);
+        if (a == pietra * 2 + 1)
+        {
+            a++;
+            break;
+        }
+        if (a % 2 == 0 && a != 0)
+        {
+            Console.WriteLine(new string(' ', pietra - a / 2) + "/" + new string('_', a + 1) + "\\");
+        }
+        else
+        {
+            char[] r_bombki = new char[b + 1 + a / 2 * 2];
+            for (int r = 0; r < b + 1 + a / 2 * 2; r++)
+            {
+                r_bombki[r] = bombki[new Random().Next(0, bombki.Length)];
+            }
+            Console.WriteLine(new string(' ', pietra - b - a / 2) + '/' + new string(r_bombki) + "\\");
+        }
+        a++;
     }
-    Console.WriteLine();
 }
-for (int i = pietra - 1; i >= 1; i--)
+if (pietra <= 5)
 {
-    for (int j = 1; j <= i; j++)
-    {
-        Console.Write(bombki[j % bombki.Length]);
-    }
-    Console.WriteLine();
+    Console.WriteLine(new string(' ', pietra) + "| |");
+    Console.Write(new string(' ', pietra) + "|_|");
+    Console.Write("|@|" + "|-|" + "|*|");
+
+}
+else if (pietra <= 9)
+{
+    Console.WriteLine(new string(' ', pietra) + "| |");
+    Console.WriteLine(new string(' ', pietra) + "| |");
+    Console.Write(new string(' ', pietra ) + "|_|");
+    Console.Write("|@|" + "|-|" + "|*|");
+}
+else if (pietra <= 15)
+{
+    Console.WriteLine(new string(' ', pietra) + "| |");
+    Console.WriteLine(new string(' ', pietra) + "| |");
+    Console.WriteLine(new string(' ', pietra) + "| |");
+    Console.Write(new string(' ', pietra ) + "|_|");
+    Console.Write("|@|" + "|-|" + "|*|");
 }
