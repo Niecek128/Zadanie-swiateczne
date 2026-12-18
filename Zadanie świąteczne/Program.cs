@@ -1,26 +1,23 @@
 ﻿Console.WriteLine("Witaj użytkowniku");
-Console.WriteLine("Podaj ilość pięter choinki");
-try
+Console.WriteLine("Podaj ilość pięter choinki od 3 do 15: ");
+char [] bombki = { 'o', '@', '*', '#', '-'};
+int pietra;
+while (true)
 {
-	if (int.TryParse(Console.ReadLine(), out int pientra))
-	{
-		for (int x = 3; pientra < x;)
-		{
-			Console.WriteLine("Podaj liczbę większą od 2");
-			return;
-		}
-        for (int x = 3; x <= pientra;)
-		{
-			for (int z = 5; pientra <= z;)
-			{
-                Console.WriteLine(" *");
-				Console.WriteLine("/ \\");
-				return;
-			}
-		}
-	}
+    if (int.TryParse(Console.ReadLine(), out pietra) && pietra >= 3 && pietra <= 15)
+    {
+        break;
+    }
+    else
+    {
+        Console.WriteLine("Podaj liczbę od 3 do 15: ");
+    }
 }
-catch
+for (int i = 1; i <= pietra; i++)
 {
-
+    for (int j = 1; j <= i; j++)
+    {
+        Console.Write(bombki[j % bombki.Length]);
+    }
+    Console.WriteLine();
 }
